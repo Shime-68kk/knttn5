@@ -1,0 +1,35 @@
+/* =========================================================
+   NỘI DUNG: mục lục kiểu báo in. Tiêu đề bên trái, ba câu hỏi xếp dòng bên phải,
+   mỗi nấc lăn sáng một dòng; dòng chưa tới để mờ, dòng đang nói có vạch màu của phần.
+   ========================================================= */
+.muc-luc-bai { display: grid; gap: clamp(28px, 5vh, 56px) clamp(40px, 6vw, 96px); align-items: center; }
+.mlb-nhan { color: var(--muc-3); margin-bottom: clamp(12px, 2vh, 20px); }
+
+.mlb-ds { border-top: 1.5px solid var(--muc); counter-reset: mlb; }
+.mlb-ds li {
+  position: relative;
+  display: grid; grid-template-columns: clamp(44px, 5vw, 72px) 1fr; align-items: baseline;
+  padding-block: clamp(20px, 4.2vh, 44px);
+  border-bottom: 1px solid var(--ke);
+  transition: opacity .45s ease;
+}
+/* Vạch màu của phần: chạy dọc mép trái dòng khi dòng sáng lên */
+.mlb-ds li::before {
+  content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 4px;
+  background: var(--mau);
+  transform: scaleY(0); transform-origin: 50% 0;
+  transition: transform .55s cubic-bezier(.6, .05, .25, 1);
+}
+.mlb-ds li.bat::before { transform: scaleY(1); }
+.co-js .mlb-ds li:not(.bat) { opacity: .28; }
+
+.mlb-so { padding-left: 18px; font-size: clamp(.95rem, 1.2vw, 1.15rem); color: var(--muc-3); }
+.mlb-ds h3 { font-weight: 800; font-stretch: 75%; font-size: clamp(1.6rem, 2.9vw, 2.8rem); line-height: 1.05; letter-spacing: -.01em; }
+.mlb-ds p { margin-top: 6px; font-size: clamp(1rem, 1.35vw, 1.3rem); color: var(--muc-2); text-wrap: pretty; }
+
+@media (min-width: 900px) {
+  .muc-luc-bai { grid-template-columns: .8fr 1.2fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mlb-ds li, .mlb-ds li::before { transition: none; }
+}

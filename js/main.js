@@ -5,6 +5,7 @@ import { ganCuonMuot } from './cuon-muot.js';
 import { ganToDa } from './to-da.js';
 import taoBia from './trang/bia.js';
 import taoBuoiToi from './trang/buoi-toi.js';
+import taoNoiDung from './trang/noi-dung.js';
 import taoBanChat from './trang/ban-chat.js';
 import taoConSo from './trang/con-so.js';
 import taoTheGioi from './trang/the-gioi.js';
@@ -22,6 +23,7 @@ ganToDa();
 khoiDong({
   'bia': taoBia(),
   'buoi-toi': taoBuoiToi(),
+  'noi-dung': taoNoiDung(),
   'ban-chat': taoBanChat(),
   'con-so': taoConSo(),
   'the-gioi': taoTheGioi(),
